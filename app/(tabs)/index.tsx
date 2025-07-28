@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, FlatList, View } from 'react-native';
 import { Text } from '@/components/Themed';
 import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import Transaction from '@/components/Transaction';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTransactionData } from '@/hooks/useTransactionData';
@@ -10,6 +11,7 @@ import { Transaction as TransactionType } from '@/seed/mockData';
 
 export default function TabOneScreen() {
   const [selectedTransaction, setSelectedTransaction] = useState<TransactionType | null>(null);
+  const { t } = useTranslation();
   
   const transactionData = useTransactionData();
   const {
@@ -59,7 +61,7 @@ export default function TabOneScreen() {
               className="flex-1 bg-green-50 rounded-lg p-3 mr-2"
               onPress={() => navigateToCategoryBreakdown('income')}
             >
-              <Text className="text-sm font-medium text-green-700">Total Income</Text>
+              <Text className="text-sm font-medium text-green-700">{t('transactions.totalIncome')}</Text>
               <Text className="text-lg font-bold text-green-600">{formatCurrency(totalIncome)}</Text>
               <Text className="text-xs text-green-600 mt-1">Tap for details</Text>
             </TouchableOpacity>
@@ -67,7 +69,7 @@ export default function TabOneScreen() {
               className="flex-1 bg-red-50 rounded-lg p-3 mx-1"
               onPress={() => navigateToCategoryBreakdown('expense')}
             >
-              <Text className="text-sm font-medium text-red-700">Total Expenses</Text>
+              <Text className="text-sm font-medium text-red-700">{t('transactions.totalExpenses')}</Text>
               <Text className="text-lg font-bold text-red-600">{formatCurrency(totalExpenses)}</Text>
               <Text className="text-xs text-red-600 mt-1">Tap for details</Text>
             </TouchableOpacity>

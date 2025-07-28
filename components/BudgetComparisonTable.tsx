@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, FlatList } from 'react-native';
 import { Text } from '@/components/Themed';
+import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@/utils/expenseUtils';
 import { CategoryBudget } from '@/seed/mockData';
 
@@ -21,6 +22,8 @@ interface BudgetComparisonTableProps {
 }
 
 const BudgetComparisonTable = ({ data, isIncome, colorClass }: BudgetComparisonTableProps) => {
+  const { t } = useTranslation();
+  
   if (!data || data.length === 0) {
     return null;
   }
@@ -28,17 +31,17 @@ const BudgetComparisonTable = ({ data, isIncome, colorClass }: BudgetComparisonT
   return (
     <View className="bg-white rounded-xl p-4 shadow-sm">
       <Text className="text-lg font-semibold text-gray-800 mb-4">
-        Budget vs {isIncome ? 'Actual Income' : 'Actual Spending'}
+        {t('budgets.budgetVsActual', { type: isIncome ? t('budgets.actualIncome') : t('budgets.actualSpending') })}
       </Text>
       
       {/* Table Header */}
       <View className="flex-row justify-between items-center py-3 border-b-2 border-gray-200">
-        <Text className="text-sm font-semibold text-gray-600 flex-1">Category</Text>
+        <Text className="text-sm font-semibold text-gray-600 flex-1">{t('budgets.category')}</Text>
         <Text className="text-sm font-semibold text-gray-600 w-20 text-right">
-          {isIncome ? 'Earned' : 'Spent'}
+          {isIncome ? t('budgets.earned') : t('budgets.spent')}
         </Text>
-        <Text className="text-sm font-semibold text-gray-600 w-20 text-right">Budget</Text>
-        <Text className="text-sm font-semibold text-gray-600 w-16 text-right">Status</Text>
+        <Text className="text-sm font-semibold text-gray-600 w-20 text-right">{t('budgets.budget')}</Text>
+        <Text className="text-sm font-semibold text-gray-600 w-16 text-right">{t('budgets.status')}</Text>
       </View>
 
       {/* Table Rows */}

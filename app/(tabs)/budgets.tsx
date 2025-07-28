@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ScrollView, View, TouchableOpacity, FlatList } from 'react-native';
 import { Text } from '@/components/Themed';
 import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import BudgetComparisonTable from '@/components/BudgetComparisonTable';
 import { mockTransactions, mockCategoryBudgets } from '@/seed/mockData';
 import { 
@@ -14,6 +15,7 @@ import {
 
 export default function BudgetsScreen() {
   const [selectedPeriod, setSelectedPeriod] = useState<'weekly' | 'monthly' | 'quarterly' | 'yearly'>('monthly');
+  const { t } = useTranslation();
 
   // Get current period budgets
   const currentBudgets = mockCategoryBudgets.filter(budget => budget.period === selectedPeriod);
@@ -59,21 +61,21 @@ export default function BudgetsScreen() {
   });
 
   const periods = [
-    { key: 'weekly', label: 'Weekly' },
-    { key: 'monthly', label: 'Monthly' },
-    { key: 'quarterly', label: 'Quarterly' },
-    { key: 'yearly', label: 'Yearly' },
+    { key: 'weekly', label: t('budgets.weekly') },
+    { key: 'monthly', label: t('budgets.monthly') },
+    { key: 'quarterly', label: t('budgets.quarterly') },
+    { key: 'yearly', label: t('budgets.yearly') },
   ] as const;
 
   return (
     <ScrollView className="flex-1 bg-gray-50">
       <View className="p-5">
         {/* Header */}
-        <Text className="text-2xl font-bold text-gray-800 mb-6">Budget Overview</Text>
+        <Text className="text-2xl font-bold text-gray-800 mb-6">{t('budgets.title')}</Text>
 
         {/* Period Selector */}
         <View className="mb-6">
-          <Text className="text-lg font-semibold text-gray-800 mb-3">Budget Period</Text>
+          <Text className="text-lg font-semibold text-gray-800 mb-3">{t('budgets.budgetPeriod')}</Text>
           <View className="flex-row bg-white rounded-xl p-2 shadow-sm">
             {periods.map((period) => (
               <TouchableOpacity
@@ -99,34 +101,34 @@ export default function BudgetsScreen() {
         <View className="flex-row gap-4 mb-6">
           {/* Income Budget Summary */}
           <View className="flex-1 bg-green-50 rounded-xl p-4 shadow-sm">
-            <Text className="text-sm font-medium text-green-700 mb-1">Budgeted Income</Text>
+            <Text className="text-sm font-medium text-green-700 mb-1">{t('budgets.budgetedIncome')}</Text>
             <Text className="text-xl font-bold text-green-600 mb-2">
               {formatCurrency(totalBudgetedIncome)}
             </Text>
             <Text className="text-xs text-green-600">
-              Actual: {formatCurrency(totalActualIncome)}
+              {t('budgets.actual')}: {formatCurrency(totalActualIncome)}
             </Text>
             <Text className="text-xs text-green-600">
               {totalBudgetedIncome > 0 
-                ? `${((totalActualIncome / totalBudgetedIncome) * 100).toFixed(0)}% of target`
-                : 'No budget set'
+                ? `${((totalActualIncome / totalBudgetedIncome) * 100).toFixed(0)}% ${t('budgets.ofTarget')}`
+                : t('budgets.noBudgetSet')
               }
             </Text>
           </View>
 
           {/* Expense Budget Summary */}
           <View className="flex-1 bg-red-50 rounded-xl p-4 shadow-sm">
-            <Text className="text-sm font-medium text-red-700 mb-1">Budgeted Expenses</Text>
+            <Text className="text-sm font-medium text-red-700 mb-1">{t('budgets.budgetedExpenses')}</Text>
             <Text className="text-xl font-bold text-red-600 mb-2">
               {formatCurrency(totalBudgetedExpenses)}
             </Text>
             <Text className="text-xs text-red-600">
-              Actual: {formatCurrency(totalActualExpenses)}
+              {t('budgets.actual')}: {formatCurrency(totalActualExpenses)}
             </Text>
             <Text className="text-xs text-red-600">
               {totalBudgetedExpenses > 0 
-                ? `${((totalActualExpenses / totalBudgetedExpenses) * 100).toFixed(0)}% used`
-                : 'No budget set'
+                ? `${((totalActualExpenses / totalBudgetedExpenses) * 100).toFixed(0)}% ${t('budgets.used')}`
+                : t('budgets.noBudgetSet')
               }
             </Text>
           </View>
@@ -163,7 +165,7 @@ export default function BudgetsScreen() {
               console.log('Create new budget');
             }}
           >
-            <Text className="text-white text-center font-semibold text-lg">Create New Budget</Text>
+            <Text className="text-white text-center font-semibold text-lg">{t('budgets.createNewBudget')}</Text>
           </TouchableOpacity>
           
           <TouchableOpacity 
@@ -173,7 +175,7 @@ export default function BudgetsScreen() {
               console.log('View budget analytics');
             }}
           >
-            <Text className="text-gray-700 text-center font-semibold text-lg">Budget Analytics</Text>
+            <Text className="text-gray-700 text-center font-semibold text-lg">{t('budgets.budgetAnalytics')}</Text>
           </TouchableOpacity>
         </View>
       </View>
