@@ -3,6 +3,7 @@ import { ScrollView, TouchableOpacity, FlatList, View } from 'react-native';
 import { Text } from '@/components/Themed';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import Icon from '@expo/vector-icons/FontAwesome';
 import Transaction from '@/components/Transaction';
 import DateRangePicker from '@/components/DateRangePicker';
 import { useTransactionData } from '@/hooks/useTransactionData';
@@ -163,6 +164,22 @@ export default function TabOneScreen() {
           onClose={() => setSelectedTransaction(null)}
         />
       )}
+
+      {/* Floating Action Button */}
+      <TouchableOpacity
+        className="absolute bottom-6 right-6 w-14 h-14 bg-blue-500 rounded-full shadow-lg items-center justify-center"
+        style={{
+          elevation: 8,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 4 },
+          shadowOpacity: 0.3,
+          shadowRadius: 8,
+        }}
+        onPress={() => router.push('/create-transaction')}
+        activeOpacity={0.8}
+      >
+        <Icon name="plus" size={24} color="white" />
+      </TouchableOpacity>
     </View>
   );
 }

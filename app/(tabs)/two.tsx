@@ -19,7 +19,13 @@ export default function MoreScreen() {
       title: t('more.categories'),
       subtitle: t('more.categoriesDesc'),
       icon: 'tags',
-      onPress: () => console.log('Navigate to categories'),
+      onPress: () => router.push('/categories'),
+    },
+    {
+      title: 'Wallets & Sources',
+      subtitle: 'Manage your accounts and payment methods',
+      icon: 'wallet',
+      onPress: () => router.push('/wallets'),
     },
     {
       title: t('more.reports'),
