@@ -30,7 +30,7 @@ export default function WalletsScreen() {
   };
 
   const handleEditSource = (sourceId: number) => {
-    router.push(`/edit-source?sourceId=${sourceId}`);
+    router.push(`/create-source?walletId=${selectedWallet.id}&sourceId=${sourceId}`);
   };
 
   const handleTransfer = () => {
