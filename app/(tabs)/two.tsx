@@ -38,6 +38,13 @@ export default function MoreScreen() {
       disabled: false,
     },
     {
+      title: 'Apollo GraphQL Test',
+      subtitle: 'Test backend connection and view schema',
+      icon: 'database',
+      onPress: () => router.push('/apollo-test'),
+      disabled: false,
+    },
+    {
       title: t('more.reports'),
       subtitle: t('more.reportsDesc'),
       icon: 'bar-chart',
